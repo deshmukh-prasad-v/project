@@ -1,0 +1,57 @@
+
+<button (click)="getAllProducts()">get all products</button>
+<div *ngIf="products.length > 0; else noProducts">
+<div *ngFor="let product of products">
+    <p>{{product.id}}-{{product.description}}-{{product.manufacturingYear}}-{{product.in_stock}}</p>
+</div>
+</div>
+<ng-template #noProducts>
+  <p>Product not found</p>
+</ng-template>
+<hr/>
+
+Enter Product ID <input type="text" #prodId/>
+<br/>
+<button (click)="getProductById(+prodId.value)">get product by id</button>
+<br/>
+<div *ngIf="product!=null; else noProducts">
+    <p>{{product.id}}-{{product.description}}-{{product.manufacturingYear}}-{{product.in_stock}}</p>
+</div>
+<ng-template #noProduct>
+  <p>Product not found</p>
+</ng-template>
+
+<hr/>
+Enter Product ID <input type="text" #prodIdToAdd [value]=""/>
+<br/>
+Enter description <input type="text" #prodDescToAdd/>
+<br/>
+Enter manufacturing year <input type="text" #prodManYearToAdd/>
+<br/>
+Enter in stock <select #prodInStockToAdd><option>Yes</option><option>No</option></select>
+<br/>
+<button (click)="addProduct({id:+prodIdToAdd.value, description: prodDescToAdd.value , manufacturingYear:prodManYearToAdd.value, in_stock:prodInStockToAdd.value})">
+  Add Product
+</button>
+<hr/>
+
+Enter Product ID <input type="text" #prodIdToDelete/>
+<br/>
+<button (click)="deleteProduct(+prodIdToDelete.value)">Delete Product</button>
+<hr/>
+Enter Product ID <input type="text" #prodIdToPatch/>
+<br/>
+Enter description <input type="text" #prodDescToPatch/>
+<br/>
+<button (click)="patchProduct(+prodIdToPatch.value,prodDescToPatch.value)">Edit product</button>
+<hr/>
+Enter Product ID <input type="text" #prodIdToPut/>
+<br/> 
+Enter description <input type="text" #prodDescToPut/>
+<br/>
+Enter manufacturing year <input type="text" #prodManYearToPut/>
+<br/>
+Enter in stock <select #prodInStockToPut name="prodInStockToPut"><option>Yes</option><option>No</option></select>
+<br/>
+
+<button (click)="updateProduct({id:+prodIdToPut.value, description: prodDescToPut.value, manufacturingYear:prodManYearToPut.value,in_stock: prodInStockToPut.value})">Replace product</button>
